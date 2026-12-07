@@ -23,7 +23,9 @@ class cpu_ect_monitor extends uvm_monitor;
   // Cluster handshake locations are sampled in clk_ctm.  TOP CTI
   // channel views stay on the base clock to preserve the original
   // eventin/evtout monitor behavior.
-  local cpu_ect_loc_e ctm_locs[4] = '{
+  local cpu_ect_loc_e ctm_locs[6] = '{
+    CPU_ECT_CTI_CH_IN_CTM,
+    CPU_ECT_CTI_CH_OUT_CTM,
     CPU_ECT_CLST_CHOUT,
     CPU_ECT_CLST_CHOUT_ACK,
     CPU_ECT_CLST_CHIN,

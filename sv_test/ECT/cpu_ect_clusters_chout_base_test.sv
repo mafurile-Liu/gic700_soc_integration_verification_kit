@@ -157,10 +157,10 @@ virtual class cpu_ect_clusters_chout_base_test extends cpu_ect_base_test;
             .expected_value(1'b0), .timeout_cycles(200));
 
         agent.scoreboard.expect_event(
-            .loc(CPU_ECT_CTI_CH_IN), .index(ch),
+            .loc(CPU_ECT_CTI_CH_IN_CTM), .index(ch),
             .expected_value(1'b1), .timeout_cycles(200));
         agent.scoreboard.expect_event(
-            .loc(CPU_ECT_CTI_CH_IN), .index(ch),
+            .loc(CPU_ECT_CTI_CH_IN_CTM), .index(ch),
             .expected_value(1'b0), .timeout_cycles(200));
 
         for (clst = 0; clst < N_CLST; clst++) begin
@@ -190,7 +190,7 @@ virtual class cpu_ect_clusters_chout_base_test extends cpu_ect_base_test;
                     .loc(CPU_ECT_ASYNC_CHIN), .index(idx),
                     .forbidden_value(1'b1), .timeout_cycles(200));
                 agent.scoreboard.expect_no_event(
-                    .loc(CPU_ECT_CTI_CH_IN), .index(idx),
+                    .loc(CPU_ECT_CTI_CH_IN_CTM), .index(idx),
                     .forbidden_value(1'b1), .timeout_cycles(200));
             end
         end

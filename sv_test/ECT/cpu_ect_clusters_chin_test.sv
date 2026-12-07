@@ -51,10 +51,10 @@ class cpu_ect_clusters_chin_test extends cpu_ect_base_test;
                     .expected_value(1'b0), .timeout_cycles(200));
 
                 agent.scoreboard.expect_event(
-                    .loc(CPU_ECT_CTI_CH_IN), .index(ch),
+                    .loc(CPU_ECT_CTI_CH_IN_CTM), .index(ch),
                     .expected_value(1'b1), .timeout_cycles(200));
                 agent.scoreboard.expect_event(
-                    .loc(CPU_ECT_CTI_CH_IN), .index(ch),
+                    .loc(CPU_ECT_CTI_CH_IN_CTM), .index(ch),
                     .expected_value(1'b0), .timeout_cycles(200));
 
                 agent.scoreboard.expect_event(
@@ -78,7 +78,7 @@ class cpu_ect_clusters_chin_test extends cpu_ect_base_test;
                 for (idx = 0; idx < 16; idx++) begin
                     if (idx != ch) begin
                         agent.scoreboard.expect_no_event(
-                            .loc(CPU_ECT_CTI_CH_IN), .index(idx),
+                            .loc(CPU_ECT_CTI_CH_IN_CTM), .index(idx),
                             .forbidden_value(1'b1), .timeout_cycles(200));
                         agent.scoreboard.expect_no_event(
                             .loc(CPU_ECT_ASYNC_CHIN), .index(idx),

@@ -13,7 +13,9 @@ typedef enum int unsigned {
   CPU_ECT_ASYNC_CHOUT      = 11,
   CPU_ECT_ASYNC_CHIN       = 12,
   CPU_ECT_ASYNC_CHIN_DRV   = 13,
-  CPU_ECT_CLST_CHIN        = 14
+  CPU_ECT_CLST_CHIN        = 14,
+  CPU_ECT_CTI_CH_IN_CTM    = 15,
+  CPU_ECT_CTI_CH_OUT_CTM   = 16
 } cpu_ect_loc_e;
 
 function automatic int unsigned cpu_ect_loc_width(cpu_ect_loc_e loc);
@@ -25,6 +27,8 @@ function automatic int unsigned cpu_ect_loc_width(cpu_ect_loc_e loc);
     CPU_ECT_CTI_CH_IN       : return 16;
     CPU_ECT_CTI_CH_IN_DRV   : return 16;
     CPU_ECT_CTI_CH_OUT      : return 16;
+    CPU_ECT_CTI_CH_IN_CTM   : return 16;
+    CPU_ECT_CTI_CH_OUT_CTM  : return 16;
     CPU_ECT_CLST_CHOUT      : return 24;
     CPU_ECT_CLST_CHOUT_ACK  : return 24;
     CPU_ECT_CLST_CHINACK    : return 24;
@@ -65,6 +69,8 @@ function automatic logic cpu_ect_sample_bit(
     CPU_ECT_CTI_CH_IN       : return vif.cti_channel_in[index];
     CPU_ECT_CTI_CH_IN_DRV   : return vif.cti_channel_in_drv[index];
     CPU_ECT_CTI_CH_OUT      : return vif.cti_channel_out[index];
+    CPU_ECT_CTI_CH_IN_CTM   : return vif.cti_channel_in[index];
+    CPU_ECT_CTI_CH_OUT_CTM  : return vif.cti_channel_out[index];
     CPU_ECT_CLST_CHOUT      : return vif.clst_ctichout[index/4][index%4];
     CPU_ECT_CLST_CHOUT_ACK  : return vif.clst_ctichoutack[index/4][index%4];
     CPU_ECT_CLST_CHINACK    : return vif.clst_ctichinack[index/4][index%4];
