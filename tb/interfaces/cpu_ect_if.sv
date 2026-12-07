@@ -5,7 +5,7 @@
 // Vectors are flattened even when the RTL sources are packed fields.
 // Handshake req/ack are exposed separately.
 // ------------------------------------------------------------------
-interface cpu_ect_if(input logic clk, input logic clk_evt_axi, input logic rst_n);
+interface cpu_ect_if(input logic clk, input logic clk_evt_axi, input logic clk_ctm, input logic rst_n);
 
   // CTI input triggers.  Index matches sys_cpu.
   // Index0 is handshake.  Index9 is level.
@@ -60,6 +60,7 @@ interface cpu_ect_if(input logic clk, input logic clk_evt_axi, input logic rst_n
   modport mon_mp(
     input clk,
     input clk_evt_axi,
+    input clk_ctm,
     input rst_n,
     input cti_evt_in,
     input cti_evt_in_ack,

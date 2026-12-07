@@ -5,21 +5,27 @@ class cpu_ect_monitor extends uvm_monitor;
 
   local bit   m_valid[string];
   local logic m_value[string];
-  local cpu_ect_loc_e monitored_locs[14] = '{
+
+  // Base-clock locations.
+  local cpu_ect_loc_e base_locs[8] = '{
     CPU_ECT_CTI_EVT_IN,
     CPU_ECT_CTI_EVT_IN_ACK,
     CPU_ECT_CTI_EVT_OUT_ACK,
-    CPU_ECT_CTI_CH_IN,
     CPU_ECT_CTI_CH_IN_DRV,
-    CPU_ECT_CTI_CH_OUT,
-    CPU_ECT_CLST_CHOUT,
-    CPU_ECT_CLST_CHOUT_ACK,
-    CPU_ECT_CLST_CHINACK,
-    CPU_ECT_CLST_CHIN,
     CPU_ECT_CLST_CHOUT_DRV,
     CPU_ECT_ASYNC_CHOUT,
     CPU_ECT_ASYNC_CHIN,
     CPU_ECT_ASYNC_CHIN_DRV
+  };
+
+  // CTM/cluster channel locations are sampled in clk_ctm.
+  local cpu_ect_loc_e ctm_locs[6] = '{
+    CPU_ECT_CTI_CH_IN,
+    CPU_ECT_CTI_CH_OUT,
+    CPU_ECT_CLST_CHOUT,
+    CPU_ECT_CLST_CHOUT_ACK,
+    CPU_ECT_CLST_CHIN,
+    CPU_ECT_CLST_CHINACK
   };
 
   `uvm_component_utils(cpu_ect_monitor)
@@ -44,17 +50,28 @@ class cpu_ect_monitor extends uvm_monitor;
   virtual task run_phase(uvm_phase phase);
     fork
       monitor_base_domain();
+      monitor_ctm_domain();
       monitor_evt_out_base_domain();
       monitor_evt_out_axi_domain();
     join
   endtask
 
-  // Source/driver/cluster handshake signals use the base CPU clock.
+  // Source/driver/cluster injection signals use the base CPU clock.
   local task monitor_base_domain();
     forever begin
       @(posedge vif.clk);
-      foreach (monitored_locs[i]) begin
-        sample_loc(monitored_locs[i]);
+      foreach (base_locs[i]) begin
+        sample_loc(base_locs[i]);
+      end
+    end
+  endtask
+
+  // CTM channel and cluster handshake signals are in the CTM clock domain.
+  local task monitor_ctm_domain();
+    forever begin
+      @(posedge vif.clk_ctm);
+      foreach (ctm_locs[i]) begin
+        sample_loc(ctm_locs[i]);
       end
     end
   endtask
