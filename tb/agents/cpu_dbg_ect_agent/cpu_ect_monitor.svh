@@ -7,10 +7,12 @@ class cpu_ect_monitor extends uvm_monitor;
   local logic m_value[string];
 
   // Base-clock locations.
-  local cpu_ect_loc_e base_locs[8] = '{
+  local cpu_ect_loc_e base_locs[10] = '{
     CPU_ECT_CTI_EVT_IN,
     CPU_ECT_CTI_EVT_IN_ACK,
     CPU_ECT_CTI_EVT_OUT_ACK,
+    CPU_ECT_CTI_CH_IN,
+    CPU_ECT_CTI_CH_OUT,
     CPU_ECT_CTI_CH_IN_DRV,
     CPU_ECT_CLST_CHOUT_DRV,
     CPU_ECT_ASYNC_CHOUT,
@@ -18,10 +20,10 @@ class cpu_ect_monitor extends uvm_monitor;
     CPU_ECT_ASYNC_CHIN_DRV
   };
 
-  // CTM/cluster channel locations are sampled in clk_ctm.
-  local cpu_ect_loc_e ctm_locs[6] = '{
-    CPU_ECT_CTI_CH_IN,
-    CPU_ECT_CTI_CH_OUT,
+  // Cluster handshake locations are sampled in clk_ctm.  TOP CTI
+  // channel views stay on the base clock to preserve the original
+  // eventin/evtout monitor behavior.
+  local cpu_ect_loc_e ctm_locs[4] = '{
     CPU_ECT_CLST_CHOUT,
     CPU_ECT_CLST_CHOUT_ACK,
     CPU_ECT_CLST_CHIN,
