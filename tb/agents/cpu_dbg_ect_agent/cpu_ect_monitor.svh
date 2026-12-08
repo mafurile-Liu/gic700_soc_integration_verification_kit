@@ -95,6 +95,8 @@ class cpu_ect_monitor extends uvm_monitor;
     forever begin
       @(posedge vif.clk_evt_axi);
       sample_loc_range(CPU_ECT_CTI_EVT_OUT, 2, 17);
+      sample_loc_range(CPU_ECT_CTI_EVT_OUT, 21, 26);
+      sample_loc(CPU_ECT_CTI_EVT_OUT_DSU_ACK);
     end
   endtask
 

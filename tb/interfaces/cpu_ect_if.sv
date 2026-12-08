@@ -15,9 +15,10 @@ interface cpu_ect_if(input logic clk, input logic clk_evt_axi, input logic clk_c
   // CTI output triggers.  Index matches sys_cpu.  Event outputs 2..17 are
   // sourced by fast axi-bus monitors; observe them in clk_evt_axi to avoid
   // missing narrow pulses.
-  logic [20:0] cti_evt_out;
+  logic [26:0] cti_evt_out;
   logic        cti_evt_out0_ack;
   logic        cti_evt_out1_ack;
+  logic [5:0]  cti_evt_out_dsu_ack;
 
   // css600_cti_com channel views.
   logic [15:0] cti_channel_out; // CTI -> CTM
@@ -67,6 +68,7 @@ interface cpu_ect_if(input logic clk, input logic clk_evt_axi, input logic clk_c
     input cti_evt_out,
     input cti_evt_out0_ack,
     input cti_evt_out1_ack,
+    input cti_evt_out_dsu_ack,
     input cti_channel_out,
     input cti_channel_in,
     input cti_channel_in_drv,

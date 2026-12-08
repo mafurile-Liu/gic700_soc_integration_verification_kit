@@ -91,6 +91,30 @@ assign cpu_ect_if.cti_evt_out[19] =
 assign cpu_ect_if.cti_evt_out[20] =
   `CPU_ECT_DUT_HIER.u_ep2e_npu_tcu_pmusnapshot.pulse_in[0];
 
+assign cpu_ect_if.cti_evt_out[21] =
+  `CPU_ECT_DUT_HIER.u_cluster0.u_cpu_cluster_cpu_pwr_domain.u_HUNTER4_wrapper.u_HUNTER4.PMUSNAPSHOTREQ;
+assign cpu_ect_if.cti_evt_out_dsu_ack[0] =
+  `CPU_ECT_DUT_HIER.u_cluster0.u_cpu_cluster_cpu_pwr_domain.u_HUNTER4_wrapper.u_HUNTER4.PMUSNAPSHOTACK;
+assign cpu_ect_if.cti_evt_out[22] =
+  `CPU_ECT_DUT_HIER.u_cluster1.u_cpu_cluster_cpu_pwr_domain.u_HUNTER4_wrapper.u_HUNTER4.PMUSNAPSHOTREQ;
+assign cpu_ect_if.cti_evt_out_dsu_ack[1] =
+  `CPU_ECT_DUT_HIER.u_cluster1.u_cpu_cluster_cpu_pwr_domain.u_HUNTER4_wrapper.u_HUNTER4.PMUSNAPSHOTACK;
+assign cpu_ect_if.cti_evt_out[23] =
+  `CPU_ECT_DUT_HIER.u_cluster2.u_cpu_cluster_cpu_pwr_domain.u_HUNTER4_wrapper.u_HUNTER4.PMUSNAPSHOTREQ;
+assign cpu_ect_if.cti_evt_out_dsu_ack[2] =
+  `CPU_ECT_DUT_HIER.u_cluster2.u_cpu_cluster_cpu_pwr_domain.u_HUNTER4_wrapper.u_HUNTER4.PMUSNAPSHOTACK;
+assign cpu_ect_if.cti_evt_out[24] =
+  `CPU_ECT_DUT_HIER.u_cluster3.u_cpu_cluster_cpu_pwr_domain.u_HUNTER4_wrapper.u_HUNTER4.PMUSNAPSHOTREQ;
+assign cpu_ect_if.cti_evt_out_dsu_ack[3] =
+  `CPU_ECT_DUT_HIER.u_cluster3.u_cpu_cluster_cpu_pwr_domain.u_HUNTER4_wrapper.u_HUNTER4.PMUSNAPSHOTACK;
+assign cpu_ect_if.cti_evt_out[25] =
+  `CPU_ECT_DUT_HIER.u_cluster4.u_cpu_cluster_cpu_pwr_domain.u_HUNTER4_wrapper.u_HUNTER4.PMUSNAPSHOTREQ;
+assign cpu_ect_if.cti_evt_out_dsu_ack[4] =
+  `CPU_ECT_DUT_HIER.u_cluster4.u_cpu_cluster_cpu_pwr_domain.u_HUNTER4_wrapper.u_HUNTER4.PMUSNAPSHOTACK;
+assign cpu_ect_if.cti_evt_out[26] =
+  `CPU_ECT_DUT_HIER.u_cluster5.u_cpu_cluster_cpu_pwr_domain.u_HUNTER4_wrapper.u_HUNTER4.PMUSNAPSHOTREQ;
+assign cpu_ect_if.cti_evt_out_dsu_ack[5] =
+  `CPU_ECT_DUT_HIER.u_cluster5.u_cpu_cluster_cpu_pwr_domain.u_HUNTER4_wrapper.u_HUNTER4.PMUSNAPSHOTACK;
 // ---------------- CTI channel views ----------------
 assign cpu_ect_if.cti_channel_out =
   `CPU_ECT_DUT_HIER.u_css600_ctm_com.channel_in[111:96];
